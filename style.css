@@ -1,0 +1,352 @@
+/* ==========================================================================
+   Luca Nardi Inspired Editorial Theme
+   ========================================================================== */
+:root {
+    --bg-color: #0d0d0d;       
+    --text-main: #ffffff;     
+    --text-muted: #555555;     
+    --border-color: rgba(255, 255, 255, 0.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+html, body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+    
+    /* Scroll Snapping Engine */
+    scroll-snap-type: y mandatory;
+    height: 100vh;
+}
+
+
+.v-slide {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    position: relative;
+    padding: 0 8%;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    
+    /* स्क्रॉल लॉक करने के लिए */
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+/* ==========================================================================
+   Typography & Meta Elements
+   ========================================================================== */
+.main-title {
+    font-size: 7rem;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -3px;
+    text-transform: uppercase;
+}
+
+.sub-caption {
+    font-size: 1rem;
+    color: var(--text-muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 30px;
+}
+
+
+.meta-left, .meta-right, .slide-num, .scroll-indicator {
+    position: absolute;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 4px;
+    color: var(--text-muted);
+}
+
+.meta-left { top: 6%; left: 8%; }
+.meta-right { top: 6%; right: 8%; }
+.scroll-indicator { bottom: 6%; left: 50%; transform: translateX(-50%); }
+.slide-num { top: 6%; left: 8%; }
+
+/* ==========================================================================
+   Hero Section Layout (Name and Photo Side-by-Side)
+   ========================================================================== */
+.hero-slide {
+    display: flex;
+    flex-direction: row;       
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;                 
+    width: 100%;
+}
+
+.center-content {
+    flex: 1.2;                 
+}
+
+.hero-img-box {
+    flex: 0.8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-img-box img {
+    height: 65vh;              
+    width: auto;               
+    max-width: 100%;           
+    object-fit: contain;       
+    filter: none !important;   
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6); 
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hero-img-box:hover img {
+    transform: scale(1.02);
+}
+
+/* Minimal Resume Button Setup */
+.resume-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+    padding: 14px 28px;
+    color: var(--text-main);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+}
+
+.resume-btn i {
+    font-size: 0.75rem;
+    transition: transform 0.3s ease;
+}
+
+.resume-btn:hover {
+    background-color: var(--text-main);
+    color: var(--bg-color);
+    border-color: var(--text-main);
+}
+
+.resume-btn:hover i {
+    transform: translateY(3px);
+}
+
+/* ==========================================================================
+   About Section (Second Page - No Image)
+   ========================================================================== */
+.dual-layout {
+    width: 100%;
+    max-width: 900px; 
+    margin: 0 auto;
+}
+
+.text-block h2 {
+    font-size: 3.5rem; 
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 35px;
+    letter-spacing: -1px;
+}
+
+.text-block p {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+}
+
+/* ==========================================================================
+   Updated Tech Stack Section (Optimized for 8 Items)
+   ========================================================================== */
+.tech-container {
+    width: 100%;
+    margin-top: 60px;
+}
+
+.section-heading {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--text-main);
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.tech-grid {
+    display: grid;
+    /* 4 कॉलम ग्रिड लेआउट - जो 8 आइटम्स को 2 रॉ में परफेक्टली फिट करेगा */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px;
+}
+
+.tech-card {
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.01);
+    transition: border-color 0.4s ease, transform 0.4s ease, background 0.4s;
+    position: relative;
+}
+
+.tech-num {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.tech-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+}
+
+.tech-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* होवर करने पर ब्रूटलिस्ट इफ़ेक्ट */
+.tech-card:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.03);
+    transform: translateY(-5px);
+}
+
+/* ==========================================================================
+   Selected Work List (Interactive Rows)
+   ========================================================================== */
+.work-container {
+    width: 100%;
+    margin-top: 5%;
+}
+
+.work-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: padding 0.4s ease;
+}
+
+.work-index {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.work-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s;
+}
+
+.work-tech {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+}
+
+.work-row:hover {
+    padding: 40px 0;               
+    border-bottom-color: var(--text-main);
+}
+.work-row:hover .work-title {
+    transform: translateX(15px);   
+}
+
+/* ==========================================================================
+   Giant Minimal Contact & Footer
+   ========================================================================== */
+.contact-slide {
+    justify-content: center;
+    text-align: center;
+}
+
+.contact-trigger {
+    font-size: 1rem;
+    color: var(--text-muted);
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.giant-email {
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: var(--text-main);
+    text-decoration: none;
+    letter-spacing: -2px;
+    transition: opacity 0.3s;
+}
+
+.giant-email:hover {
+    opacity: 0.3;
+}
+
+.footer-minimal {
+    position: absolute;
+    bottom: 6%;
+    left: 8%;
+    right: 8%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-minimal a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    transition: color 0.3s;
+}
+
+.footer-minimal a:hover {
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   Responsive Adaptability
+   ========================================================================== */
+@media (max-width: 1200px) {
+    
+    .tech-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 992px) {
+    .hero-slide { 
+        flex-direction: column-reverse; 
+        justify-content: center; 
+        text-align: center;
+        gap: 30px;
+    }
+    .main-title { font-size: 3.5rem; }
+    .hero-img-box img { height: 40vh; }
+    .text-block h2 { font-size: 2.2rem; }
+    
+  
+    .tech-grid { grid-template-columns: 1fr; gap: 15px; }
+    .tech-card { padding: 18px; }
+    .tech-card h3 { font-size: 1.2rem; }
+    
+ 
+    html, body { height: auto; scroll-snap-type: none; }
+    .v-slide { height: auto; padding: 80px 8%; }
+    
+    .work-title { font-size: 1.8rem; }
+    .giant-email { font-size: 2.2rem; }
+}
